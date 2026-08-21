@@ -10,14 +10,30 @@ function hideSidebar() {
     sidebar.style.display = 'none';
 }
 
+document.getElementById("searchBox").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        connect();
+    }
+});
+
 function connect() {
-    var searchTerm = document.getElementById("searchBox").value;
+    var searchTerm = document.getElementById("searchBox").value.trim();
+    
+    if (!searchTerm) {
+        alert("Please enter a meal name to search.");
+        return;
+    }
+
     document.getElementById("searchBox").value = "";
-    var url = `https://www.themealdb.com/api/json/v1/1/search.php?s=${searchTerm}`;
+    var url = `https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(searchTerm)}`;
 
     fetch(url)
         .then(res => res.json())
-        .then(data => process(data));
+        .then(data => process(data))
+        .catch(err => {
+            console.error("Error fetching data:", err);
+            alert("Failed to fetch meals. Please try again.");
+        });
 }
 
 function process(data) {
@@ -111,4 +127,11 @@ function showModal(title, image, instructions, idMeal, area, tags) {
 
 function closeModal() {
     document.getElementById("instructionModal").style.display = "none";
+}
+
+window.onclick = function(event) {
+    var modal = document.getElementById("instructionModal");
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
 }
