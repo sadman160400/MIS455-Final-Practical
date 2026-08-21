@@ -129,6 +129,7 @@ function closeModal() {
     document.getElementById("instructionModal").style.display = "none";
 }
 
+
 window.onclick = function(event) {
     var modal = document.getElementById("instructionModal");
     if (event.target == modal) {
