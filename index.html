@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meal Finder | MIS 455</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+
+    <nav>
+        <ul class="sidebar">
+            <li onclick="hideSidebar()">
+                <a href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="26" viewBox="0 96 960 960" width="26">
+                        <path d="m249 849-42-42 231-231-231-231 42-42 231 231 231-231 42 42-231 231 231 231-42 42-231-231-231 231Z" />
+                    </svg>
+                </a>
+            </li>
+            <li><a href="#">Products</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Login</a></li>
+        </ul>
+        <ul>
+            <li><a href="index.html">MEAL FINDER</a></li>
+            <li class="hideOnMobile"><a href="index.html">Products</a></li>
+            <li class="hideOnMobile"><a href="index.html">About</a></li>
+            <li class="hideOnMobile"><a href="index.html">FAQ</a></li>
+            <li class="hideOnMobile"><a href="index.html">Login</a></li>
+            <li class="menu-button" onclick="showSidebar()">
+                <a href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="26" viewBox="0 96 960 960" width="26">
+                        <path d="M120 816v-60h720v60H120Zm0-210v-60h720v60H120Zm0-210v-60h720v60H120Z" />
+                    </svg>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <div>
+        <h2 class="mainwords">Search the Meal's Best Recipe</h2>
+    </div>
+
+    <div class="search-bar-container">
+        <input id="searchBox" type="text" class="search-input" placeholder="Search for a meal...">
+        <button onclick="connect()" class="search-button">
+            <svg xmlns="http://www.w3.org/2000/svg" x="-5px" y="-2px" width="40" height="40" viewBox="0 0 100 100">
+                <path d="M26.024,75.001H5.993h-5.997v-4h6	H5.988h20.037c2.785,0,5.304-1.133,7.125-2.987l13.084-13.08c-0.667-0.507-1.293-1.053-1.871-1.653l0.415-0.413	c0.351-0.347,0.625-0.746,0.82-1.187c0.507,0.547,1.057,1.053,3.463,2.68c1.805,1.027,4.044,1.64,6.435,1.64	c7.451,0,13.5-6.04,13.5-13.493c0-7.453-6.049-13.507-13.5-13.507c-7.452,0-13.5,6.053-13.5,13.507c0,2.387,0.617,4.614,1.701,6.56	c0.435,0.786,0.299,1.76-0.333,2.387l-6.952,6.96h-0.003l-4.007,4.013c-0.913,0.893-1.407,2.027-1.407,3.493	c0,0.427,0.051,0.84,0.147,1.227c-1.037,0.867-2.288,1.466-3.66,1.72c-0.316-0.92-0.487-1.907-0.487-2.947	c0-2.48,0.884-4.667,2.592-6.347l3.993-3.987h0.003l5.953-5.96l-0.273-0.573c-0.819-2.027-1.268-4.24-1.268-6.547	c0-9.667,7.839-17.507,17.5-17.507c9.66,0,17.5,7.84,17.5,17.507c0,9.654-7.84,17.493-17.5,17.493c-2.319,0-4.533-0.453-6.563-1.267	l-0.571-0.28L35.989,70.827C33.458,73.401,29.924,75.001,26.024,75.001z M35.996,75.001c-0.641,0-1.267-0.067-1.869-0.2	c1.207-0.707,2.309-1.574,3.283-2.56l1.244-1.24h61.342v4H35.996z M43.995,42.494c0-6.347,5.151-11.493,11.5-11.493	c6.348,0,11.5,5.147,11.5,11.493c0,6.36-5.152,11.507-11.5,11.507C49.146,54.001,43.995,48.854,43.995,42.494z M64.995,42.494	c0-5.24-4.257-9.493-9.5-9.493c-5.244,0-9.5,4.253-9.5,9.493c0,5.253,4.256,9.507,9.5,9.507	C60.738,52.001,64.995,47.747,64.995,42.494z" />
+            </svg>
+        </button>
+    </div>
+
+    <div id="displayArea"></div>
+
+    <div id="instructionModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="modalMealImage" src="" alt="Meal Image">
+            <div class="modal-text">
+                <h3 id="modalMealTitle"></h3>
+                <p id="modalMealId"></p>
+                <p id="modalMealArea"></p>
+                <p id="modalMealTags"></p>
+                <p><strong>Instructions:</strong></p>
+                <p id="modalMealInstructions"></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-col">
+            <h4>products</h4>
+            <ul>
+                <li><a href="#">teams</a></li>
+                <li><a href="#">advertising</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>MIS455 Final Practical</h4>
+            <ul>
+                <li><a href="#">Submitted To</a></li>
+                <li><a href="#">Dr. Rezwanul Alam</a></li>
+                <li><a href="#">Submitted By</a></li>
+                <li><a href="#">Md. Sadman Sakib</a></li>
+                <li><a href="#">ID-2231152</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>company</h4>
+            <ul>
+                <li><a href="#">about</a></li>
+                <li><a href="#">legal</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>follow us</h4>
+            <div class="links">
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+
+</html>
